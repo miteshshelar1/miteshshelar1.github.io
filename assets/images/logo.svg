@@ -1,0 +1,32 @@
+<svg width="60" height="60" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f5ff"></stop>
+      <stop offset="100%" stop-color="#ff00ff"></stop>
+    </linearGradient>
+
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="4" result="b"></feGaussianBlur>
+      <feMerge>
+        <feMergeNode in="b"></feMergeNode>
+        <feMergeNode in="SourceGraphic"></feMergeNode>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Circle Background -->
+  <circle cx="100" cy="100" r="90" fill="#050816"></circle>
+
+  <!-- Glow Ring -->
+  <circle cx="100" cy="100" r="88" stroke="url(#g)" stroke-width="3" fill="none" filter="url(#glow)"></circle>
+
+  <!-- MS -->
+  <text x="50%" y="48%" text-anchor="middle" fill="none" stroke="url(#g)" stroke-width="3" font-size="70" font-family="Poppins, sans-serif" font-weight="700" filter="url(#glow)">
+    MS
+  </text>
+
+  <!-- Code -->
+  <text x="50%" y="68%" text-anchor="middle" fill="url(#g)" font-size="22" font-family="monospace" filter="url(#glow)">
+    &lt;/&gt;
+  </text>
+</svg>

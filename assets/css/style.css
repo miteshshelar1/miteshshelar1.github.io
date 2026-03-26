@@ -1,0 +1,1331 @@
+/* ================= COMMON ================= */
+body {
+  margin: 0;
+  font-family: "Unbounded", sans-serif;
+  padding-top: 80px;
+  /* FIX: header overlap */
+}
+
+.loader {
+  position: fixed;
+  inset: 0;
+  background: #020617;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 9999;
+}
+
+.loader h1 {
+  color: #fff;
+  font-family: Poppins, sans-serif;
+  font-size: 40px;
+  margin-top: 20px;
+  letter-spacing: 3px;
+}
+
+.ring {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 6px solid transparent;
+  border-top: 6px solid #ff00cc;
+  border-right: 6px solid #3b82f6;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* ================= HEADER ================= */
+
+header.nav-header {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  padding: 5px 0;
+  z-index: 999;
+
+  background: linear-gradient(135deg, #020617, #0f172a);
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+  transition: 0.3s ease;
+}
+
+header.nav-header.scrolled {
+  background: rgba(2, 6, 23, 0.95);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Navbar */
+/* .nav-header .navbar {
+    padding: 15px 0;
+} */
+
+/* Nav links */
+.nav-header .nav-link {
+  color: #ccc;
+  font-size: 14px;
+  margin-right: 10px;
+  transition: 0.3s;
+}
+
+.nav-header .nav-link:hover {
+  color: #00ffe1;
+}
+
+/* ================= SOCIAL ================= */
+
+.social-media-links .nav-link {
+  font-size: 18px;
+  margin-left: 12px;
+  color: #ccc;
+}
+
+.social-media-links .nav-link:hover {
+  color: #00ffe1;
+}
+
+.nav-header .navbar a.nav-link.active {
+  color: #fff !important;
+}
+
+/* ================= SEARCH ================= */
+
+.search-container {
+  position: relative;
+  width: 45px;
+  height: 45px;
+  background: #3a434c;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  transition: 0.4s ease;
+}
+
+/* ================= BUTTON (IMPORTANT) ================= */
+
+.search-btn {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 9999;
+  /* 🔥 always on top */
+}
+
+/* icons */
+.search-btn i {
+  position: absolute;
+  font-size: 16px;
+}
+
+/* search icon */
+.search-icon {
+  color: #fff;
+  opacity: 1;
+}
+
+/* close icon */
+.close-icon {
+  color: #000;
+  opacity: 0;
+}
+
+/* ================= INPUT ================= */
+
+.search-container input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding-left: 15px;
+  padding-right: 45px;
+  color: #fff;
+  opacity: 0;
+  pointer-events: none;
+  /* 🔥 fix */
+}
+
+/* ================= ACTIVE ================= */
+
+.search-container.active {
+  width: 220px;
+  background: #fff;
+}
+
+.search-container.active input {
+  opacity: 1;
+  color: #000;
+  pointer-events: auto;
+}
+
+/* icon toggle */
+.search-container.active .search-icon {
+  opacity: 0;
+}
+
+.search-container.active .close-icon {
+  opacity: 1;
+}
+
+/* ================= MESSAGE ================= */
+
+.search-message {
+  position: absolute;
+  top: 110%;
+  left: 10px;
+  font-size: 12px;
+  color: #ffffff;
+}
+
+/* ================= HOVER ================= */
+
+.search-container:hover {
+  box-shadow: 0 0 10px rgba(0, 255, 225, 0.3);
+}
+
+/* ================= OPTIONAL ================= */
+
+.close-icon:hover {
+  color: red;
+  transform: rotate(90deg);
+}
+
+/* ================= OFFCANVAS ================= */
+
+.offcanvas {
+  background: #000;
+}
+
+.offcanvas .nav-link {
+  color: #fff;
+  margin: 10px 0;
+}
+
+.offcanvas-body {
+  position: relative;
+  z-index: 1;
+}
+
+.offcanvas::before {
+  pointer-events: none;
+}
+
+/* ================= SCROLL ================= */
+
+.nav-up {
+  top: -120px;
+}
+
+.nav-down {
+  top: 0;
+}
+
+/* ================= PAGE WRAPPER ================= */
+
+.about-card,
+.profile-card,
+.contact-wrapper {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+section {
+  position: relative;
+}
+
+section::before {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: #6366f1;
+  filter: blur(150px);
+  opacity: 0.2;
+  top: -100px;
+  left: -100px;
+}
+
+.page-wrapper {
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+  position: relative;
+}
+
+.page-wrapper::before {
+  content: "";
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: #00ffe1;
+  filter: blur(200px);
+  opacity: 0.1;
+  top: 20%;
+  left: 30%;
+  z-index: 0;
+}
+
+/* ================= SIDE MENU ================= */
+.side-menu {
+  position: fixed;
+  top: 50%;
+  left: 20px;
+  transform: translateY(-50%);
+  width: 60px;
+  padding: 10px 0;
+  background: #111;
+  border-radius: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 999;
+}
+
+.menu-toggle {
+  width: 40px;
+  height: 40px;
+  background: #222;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-bottom: 15px;
+}
+
+.menu-items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menu-items li {
+  width: 40px;
+  height: 40px;
+  margin: 8px 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+
+  opacity: 1;
+  /* transform: translateY(20px); */
+  transition: all 0.3s ease;
+}
+
+.menu-items li i {
+  color: #aaa;
+  transition: 0.3s ease;
+}
+
+.menu-items li:hover {
+  background: #fff;
+}
+
+.menu-items li:hover i {
+  color: #000;
+}
+
+/* Hover show */
+.side-menu:hover .menu-items li {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ================= PROFILE SECTION ================= */
+.profile-section {
+  padding: 100px 0;
+  background: linear-gradient(135deg, #020617, #0f172a);
+}
+
+/* ================= PROFILE CARD ================= */
+.profile-card {
+  position: relative;
+  padding: 25px 18px;
+  border-radius: 25px;
+  max-width: 260px;
+  margin: auto;
+
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(10px);
+
+  border: 1px solid rgba(0, 255, 225, 0.15);
+  overflow: hidden;
+  transition: 0.4s ease;
+}
+
+/* 🔥 soft animated border */
+.profile-card::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 25px;
+  background: linear-gradient(45deg, #00ffe1, transparent, #00ffe1);
+  opacity: 0.2;
+  z-index: -1;
+  animation: glow 8s linear infinite;
+}
+
+@keyframes glow {
+  0% {
+    filter: hue-rotate(0deg);
+  }
+
+  100% {
+    filter: hue-rotate(360deg);
+  }
+}
+
+/* 🔥 mouse glow (controlled) */
+.profile-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--x) var(--y),
+    rgba(0, 255, 225, 0.2),
+    transparent 40%
+  );
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.profile-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 30px rgba(0, 255, 225, 0.15);
+}
+
+.profile-card:hover::after {
+  opacity: 1;
+}
+
+/* ================= IMAGE ================= */
+.profile-img img {
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  margin-bottom: 10px;
+  transition: 0.3s;
+}
+
+.profile-card:hover .profile-img img {
+  box-shadow: 0 0 15px #00ffe1;
+  transform: scale(1.05);
+}
+
+/* ================= HERO CONTENT ================= */
+.hero-content {
+  padding: 0 20px;
+}
+
+.hero-content .title {
+  font-size: 42px;
+  font-weight: 700;
+  background: linear-gradient(90deg, #00ffe1, #00bcd4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-content h3 {
+  color: #ccc;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.hero-content .desc {
+  color: #aaa;
+  margin: 15px 0;
+}
+
+/* ================= BUTTONS ================= */
+.hero-buttons a {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 25px;
+  font-size: 14px;
+  margin-right: 10px;
+  transition: 0.3s;
+}
+
+.primary-btn {
+  background: #00ffe1;
+  color: #020617;
+}
+
+.primary-btn:hover {
+  box-shadow: 0 0 15px #00ffe1;
+}
+
+.secondary-btn {
+  border: 1px solid #00ffe1;
+  color: #00ffe1;
+}
+
+.secondary-btn:hover {
+  background: #00ffe1;
+  color: #020617;
+}
+
+/* ================= STATS ================= */
+
+
+.stat {
+  margin-bottom: 20px;
+}
+
+.stat h2 {
+  color: #00ffe1;
+}
+
+/* ================= SKILLS ================= */
+.skills span {
+  background: rgba(0, 255, 225, 0.1);
+  color: #00ffe1;
+  padding: 6px 12px;
+  border-radius: 30px;
+  margin: 5px 0 10px;
+  font-size: 9px;
+  transition: 0.3s;
+}
+
+.skills span:hover {
+  background: #00ffe1;
+  color: #000;
+  transform: translateY(-2px);
+}
+
+/* ================= BUTTON ================= */
+.download-btn {
+  margin-top: 20px;
+  padding: 10px 20px;
+  border-radius: 30px;
+  border: none;
+  background: linear-gradient(90deg, #00ffe1, #00c2ff);
+  color: #000;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.download-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 255, 225, 0.4);
+}
+
+/* ================= TEXT ================= */
+.profile-card h4 {
+  margin: 10px 0 5px;
+}
+
+.profile-card .role {
+  font-size: 13px;
+  color: #ccc;
+}
+
+.profile-info {
+  list-style: none;
+  padding: 0;
+  margin: 15px 0;
+  font-size: 12px;
+  color: #ccc;
+}
+
+.profile-info li {
+  margin-bottom: 5px;
+}
+
+ul.profile-info li a {
+    color: #8ef7e7;
+    position: relative;
+    z-index: 9;
+}
+
+/* ================= HERO CONTENT ================= */
+.hero-content .title {
+  font-size: 65px;
+  font-weight: 700;
+  background: linear-gradient(90deg, #8ef7e7, #00ffe1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-content h3 {
+  font-size: 30px;
+  line-height: 1.5;
+}
+
+.hero-content span {
+  color: #00ffe1;
+}
+
+.hero-content .desc {
+  font-size: 14px;
+  margin: 20px 0;
+  color: #ccc;
+}
+
+.talk-btn {
+  color: #00ffe1;
+  text-decoration: none;
+  font-weight: 500;
+  position: relative;
+}
+
+.talk-btn::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  background: #00ffe1;
+  left: 0;
+  bottom: -3px;
+  transition: 0.3s;
+}
+
+.talk-btn:hover::after {
+  width: 100%;
+}
+
+/* ================= STATS CARD (UPGRADED) ================= */
+.stats-card {
+  padding: 20px 30px;
+  border-radius: 40px;
+  background: linear-gradient(
+    145deg,
+    rgba(0, 255, 225, 0.05),
+    rgba(0, 0, 0, 0.6)
+  );
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 255, 225, 0.15);
+  transition: 0.4s;
+}
+
+.stats-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0, 255, 225, 0.2);
+}
+
+.stat {
+  margin-bottom: 15px;
+}
+
+.stat h2 {
+  font-size: 45px;
+  font-weight: 700;
+  color: #00ffe1;
+  transition: 0.3s;
+}
+
+/* subtle glow always */
+.stat h2 {
+  text-shadow: 0 0 10px rgba(0, 255, 225, 0.3);
+}
+
+/* hover premium */
+.stat:hover h2 {
+  transform: scale(1.1);
+  text-shadow: 0 0 25px #00ffe1;
+}
+
+.stat p {
+  font-size: 13px;
+  color: #aaa;
+  letter-spacing: 0.5px;
+  margin-bottom: 0;
+}
+
+.stat:not(:last-child) {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 15px;
+}
+
+.resume {
+  z-index: 9;
+  position: relative;
+  margin-top: 25px;
+}
+
+/* profile image upgrade */
+.profile-img img {
+    width: 70px;
+    height: 90px;
+}
+
+/* hero buttons */
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.primary-btn {
+  background: linear-gradient(90deg, #00ffe1, #00c2ff);
+  color: #000;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.primary-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 255, 225, 0.4);
+}
+
+.secondary-btn {
+  border: 1px solid #00ffe1;
+  color: #00ffe1;
+  padding: 10px 20px;
+  border-radius: 30px;
+  transition: 0.3s;
+}
+
+.secondary-btn:hover {
+  background: #00ffe1;
+  color: #000;
+}
+
+/* ================= ABOUT SECTION ================= */
+.about-section {
+  padding: 100px 0;
+  position: relative;
+  background: linear-gradient(135deg, #020617, #0f172a);
+  overflow: hidden;
+}
+
+/* 🔥 subtle background pattern */
+.about-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(#00ffe1 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.04;
+}
+
+/* ================= TITLE ================= */
+.about-title {
+    display: inline-block;
+    padding: 10px 25px;
+    border: 2px solid #00ffe1;
+    border-radius: 30px;
+    color: #00ffe1;
+    margin-bottom: 30px;
+    font-size: 28px;
+    transition: 0.3s;
+    width: 25%;
+    text-align: center;
+}
+
+
+/* hover effect */
+.about-title:hover {
+  background: #00ffe1;
+  color: #000;
+}
+
+/* ================= CARD ================= */
+.about-card {
+  background: rgba(255, 255, 255, 0.04);
+  padding: 25px;
+  border-radius: 20px;
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(0, 255, 225, 0.2);
+  color: #ccc;
+  line-height: 1.7;
+  transition: 0.4s;
+
+  /* 🔥 premium left border */
+  border-left: 4px solid #00ffe1;
+}
+
+/* hover glow */
+.about-card:hover {
+  box-shadow: 0 15px 40px rgba(0, 255, 225, 0.25);
+  transform: translateY(-6px);
+}
+
+/* hello text */
+.about-card .hello {
+  color: #00ffe1;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+/* highlight name */
+.about-card span {
+  color: #00ffe1;
+  font-weight: 600;
+}
+
+/* paragraph spacing */
+.about-card p {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+/* ================= HIGHLIGHTS ================= */
+.about-highlights {
+  margin-top: 15px;
+  padding-left: 0;
+  list-style: none;
+}
+
+.about-highlights li {
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: #aaa;
+  transition: 0.3s;
+}
+
+.about-highlights li:hover {
+  color: #00ffe1;
+  transform: translateX(5px);
+}
+
+/* ================= IMAGE ================= */
+.about-img {
+  position: relative;
+  display: inline-block;
+}
+
+/* image */
+.about-img img {
+  width: 100%;
+  border-radius: 20px;
+  transition: 0.4s;
+  border: 2px solid rgba(0, 255, 225, 0.2);
+}
+
+/* glow border */
+.about-img::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 25px;
+  background: linear-gradient(45deg, #00ffe1, transparent, #00ffe1);
+  opacity: 0.25;
+  z-index: -1;
+  animation: borderGlow 6s linear infinite;
+}
+
+/* hover */
+.about-img:hover img {
+  transform: scale(1.05);
+  box-shadow: 0 20px 40px rgba(0, 255, 225, 0.3);
+}
+
+/* 🔥 animated glow */
+@keyframes borderGlow {
+  0% {
+    filter: hue-rotate(0deg);
+  }
+
+  100% {
+    filter: hue-rotate(360deg);
+  }
+}
+
+/* ================= SKILLS SECTION ================= */
+
+.skills-section {
+  position: relative;
+  background: linear-gradient(135deg, #020617, #0f172a);
+  padding: 80px 20px;
+  overflow: hidden;
+}
+
+/* Glow effect */
+.skills-section::before {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: #22c55e;
+  filter: blur(120px);
+  opacity: 0.2;
+  top: -80px;
+  left: -80px;
+}
+
+.skills-section::after {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: #6366f1;
+  filter: blur(120px);
+  opacity: 0.2;
+  bottom: -80px;
+  right: -80px;
+}
+
+.skills-section *,
+.works-section * {
+  position: relative;
+  z-index: 2;
+}
+
+.skills-progress {
+  max-width: 550px;
+  margin: 40px auto 0;
+  text-align: left;
+}
+
+/* ================= SKILL BAR ================= */
+.skill-bar {
+  margin-bottom: 20px;
+}
+
+/* label + percentage */
+.skill-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: #ccc;
+  margin-bottom: 6px;
+}
+
+/* bar background */
+.bar {
+  width: 100%;
+  height: 8px;
+  background: #1e252c;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+/* bar fill */
+.bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #00ffe1, #00c2ff);
+  border-radius: 20px;
+  box-shadow: 0 0 10px rgba(0, 255, 225, 0.5);
+  transition: width 1.5s ease;
+}
+
+/* ================= CARD (if used) ================= */
+.skill-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  padding: 20px 30px;
+  border-radius: 15px;
+  border: 1px solid rgba(0, 255, 225, 0.2);
+  transition: 0.4s;
+}
+
+.skill-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 15px 40px rgba(0, 255, 225, 0.25);
+}
+
+/* ================= TITLE ================= */
+.skills-title {
+  font-size: 45px;
+  font-weight: 700;
+  background: linear-gradient(90deg, #8ef7e7, #00ffe1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 10px;
+}
+
+/* ================= SUBTITLE ================= */
+.skills-sub {
+  color: #aaa;
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+/* ================= HOVER EFFECT ================= */
+.skill-bar:hover .bar span {
+  box-shadow: 0 0 20px #00ffe1;
+}
+
+/* ================= WORKS SECTION ================= */
+/* ===== WORKS SECTION ===== */
+
+.works-section {
+  position: relative;
+  background: linear-gradient(135deg, #0f172a, #020617);
+  padding: 80px 20px;
+  overflow: hidden;
+}
+
+/* Subtle glow */
+.works-section::before {
+  content: "";
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  background: #0ea5e9;
+  filter: blur(150px);
+  opacity: 0.15;
+  top: -100px;
+  right: -100px;
+}
+
+.works-section::after {
+  content: "";
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  background: #a855f7;
+  filter: blur(150px);
+  opacity: 0.15;
+  bottom: -100px;
+  left: -100px;
+}
+
+.works-section {
+  padding: 100px 0;
+  text-align: center;
+}
+
+/* title */
+.works-title {
+  font-size: 40px;
+  color: #00ffe1;
+}
+
+.works-sub {
+  color: #aaa;
+  font-size: 13px;
+  margin-bottom: 60px;
+}
+
+/* ================= CARD ================= */
+.work-card {
+  position: relative;
+  display: inline-block;
+}
+
+/* FRAME IMAGE */
+.frame {
+  width: 650px;
+  max-width: 100%;
+  display: block;
+}
+
+/* ================= OVERLAY IMAGES ================= */
+
+/* LEFT CODE (COMMON IMAGE) */
+.code-img {
+  position: absolute;
+  top: 58px;
+  left: 55px;
+  width: 212px;
+  height: 276px;
+  object-fit: cover;
+  border-radius: 6px;
+  transition: 0.4s;
+}
+
+/* RIGHT PROJECT (CHANGE PER SLIDE) */
+.project-img {
+  position: absolute;
+  top: 128px;
+  right: 49px;
+  width: 298px;
+  height: 175px;
+  object-fit: cover;
+  border-radius: 6px;
+  transition: 0.4s;
+}
+
+/* ================= BUTTON ================= */
+.view-btn {
+  position: absolute;
+  top: 60px;
+  left: 65%;
+  transform: translateX(-50%);
+  color: #fff;
+  text-decoration: none;
+  font-size: 16px;
+  border-bottom: 1px solid #00ffe1;
+  padding: 6px 18px;
+  border-radius: 0px;
+  transition: 0.3s;
+}
+
+.view-btn:hover {
+  background: #00ffe1;
+  color: #000;
+}
+
+/* ================= SLIDER ================= */
+.works-slider {
+  padding: 60px 0;
+}
+
+.swiper {
+  width: 100%;
+}
+
+.swiper-slide {
+  opacity: 0.4;
+  transform: scale(0.8);
+  transition: 0.4s;
+}
+
+.swiper-slide-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ================= ARROWS ================= */
+.swiper-button-next,
+.swiper-button-prev {
+  width: 60px;
+  height: 60px;
+  /* background: rgba(255, 255, 255, 0.08); */
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #fff;
+  transition: 0.3s;
+}
+
+/* arrow icon center fix */
+.swiper-button-next::after,
+.swiper-button-prev::after {
+  font-size: 18px;
+  color: #fff;
+  font-weight: bold;
+}
+
+/* Contact form */
+
+/* ===== CONTACT SECTION ===== */
+
+.contact-section {
+  padding: 80px 20px;
+  position: relative;
+  background: linear-gradient(135deg, #020617, #0f172a);
+  overflow: hidden;
+}
+
+/* 🔥 very subtle pattern */
+.contact-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(#6366f1 1px, transparent 1px);
+  background-size: 50px 50px;
+  opacity: 0.03;
+}
+
+/* 🔥 soft glow (minimal) */
+.contact-section::after {
+  content: "";
+  position: absolute;
+  width: 250px;
+  height: 250px;
+  background: #22c55e;
+  filter: blur(120px);
+  opacity: 0.1;
+  bottom: -80px;
+  right: -80px;
+}
+
+/* 🔥 content safe */
+.contact-section * {
+  position: relative;
+  z-index: 2;
+}
+
+.contact-section {
+  padding: 60px 20px;
+}
+
+.contact-wrapper {
+  max-width: 500px;
+  margin: auto;
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+}
+
+.section-title {
+  text-align: center;
+  color: #fff;
+  margin-bottom: 25px;
+}
+
+.form-group {
+  position: relative;
+  margin-bottom: 25px;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid #334155;
+  background: #020617;
+  color: #fff;
+}
+
+textarea {
+  resize: none;
+  height: 100px;
+}
+
+.phone-group {
+  display: flex;
+  gap: 10px;
+}
+
+.phone-group select {
+  width: 35%;
+}
+
+.phone-group input {
+  width: 65%;
+}
+
+/* Error */
+.error {
+  position: absolute;
+  bottom: -18px;
+  left: 0;
+  font-size: 12px;
+  color: #ffffff;
+}
+
+/* Button */
+.btn-submit {
+  width: 100%;
+  padding: 12px;
+  background: #6366f1;
+  border: none;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-submit:hover {
+  background: #4f46e5;
+}
+
+/* ================= FOOTER ================= */
+
+.footer {
+  position: relative;
+  background: linear-gradient(135deg, #020617, #0f172a);
+  padding: 30px 0;
+  color: #aaa;
+  font-size: 14px;
+  overflow: hidden;
+}
+
+/* subtle glow background */
+.footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      circle at 20% 30%,
+      rgba(0, 255, 225, 0.08),
+      transparent 40%
+    ),
+    radial-gradient(circle at 80% 70%, rgba(0, 255, 225, 0.05), transparent 40%);
+  z-index: 0;
+}
+
+/* content above glow */
+.footer .container {
+  position: relative;
+  z-index: 2;
+}
+
+.footer-line {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 20px;
+  gap: 15px;
+}
+
+/* ================= LINKS ================= */
+.footer-links a {
+  color: #aaa;
+  margin: 0 12px;
+  text-decoration: none;
+  position: relative;
+  transition: 0.3s ease;
+}
+
+.footer-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 1px;
+  background: #00ffe1;
+  transition: 0.3s;
+}
+
+.footer-links a:hover {
+  color: #00ffe1;
+}
+
+.footer-links a:hover::after {
+  width: 100%;
+}
+
+/* ================= SOCIAL ================= */
+.footer-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 6px;
+  color: #00ffe1;
+  background: rgba(255, 255, 255, 0.05);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 14px;
+  transition: 0.3s ease;
+  backdrop-filter: blur(5px);
+}
+
+.footer-social a:hover {
+  background: #00ffe1;
+  color: #020617;
+  transform: translateY(-4px) scale(1.1);
+  box-shadow: 0 0 15px rgba(0, 255, 225, 0.5);
+}
+
+/* ================= TEXT ================= */
+.footer-left p,
+.footer-right p {
+  margin: 0;
+}
+
+.footer-right span {
+  color: #00ffe1;
+  font-weight: 500;
+}
